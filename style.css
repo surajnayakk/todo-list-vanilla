@@ -1,0 +1,267 @@
+*,
+*::after,
+*::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Kanit, sans-serif;
+}
+
+:root {
+  --blue-100: #6c63ff;
+  --black: #000000;
+  --white: #ffffff;
+}
+
+.dark_theme {
+  --black: #ffffff;
+  --white: #000000;
+}
+
+body {
+  height: 100dvh;
+  color: var(--black);
+  background-color: var(--white);
+  display: flex;
+  flex-direction: column;
+}
+
+input {
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+  outline: none;
+}
+
+.container {
+  max-width: 900px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  position: relative;
+}
+
+.heading {
+  font-weight: 500;
+  font-size: 36px;
+  text-align: center;
+  padding-block-start: 40px;
+}
+
+.todo_actions {
+  margin-block-start: 30px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.todo_search_bar {
+  border: 1px solid var(--blue-100);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  width: 100%;
+  background-color: #ffffff;
+}
+
+.todo_search_bar input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+.todo_theme {
+  background-color: var(--blue-100);
+  border: none;
+  outline: none;
+  width: 42px;
+  height: 38px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.todo_empty {
+  display: none;
+  align-items: center;
+  flex-direction: column;
+  margin-block-start: 50px;
+  gap: 12px;
+}
+
+.todo_empty.open {
+  display: flex;
+}
+
+.todo_empty_text {
+  font-size: 20px;
+}
+
+.todo_lists {
+  margin-block: 50px;
+  max-width: 650px;
+  margin-inline: auto;
+  flex-direction: column;
+  gap: 8px;
+  display: none;
+  width: 100%;
+  flex: 1;
+  overflow: auto;
+}
+
+.todo_lists.open {
+  display: flex;
+}
+
+.todo_lists li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px 8px 10px;
+  border-bottom: 1px var(--blue-100) solid;
+}
+
+.todo_lists li:last-child {
+  padding-block-end: 0;
+  border-bottom: none;
+}
+
+.todo_lists label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 20px;
+}
+
+.todo_lists input {
+  height: 26px;
+  width: 26px;
+  accent-color: var(--blue-100);
+}
+
+.todo_list_actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.todo_list_actions button {
+  border: none;
+  background-color: transparent;
+  outline: none;
+  cursor: pointer;
+}
+
+.add_note {
+  background-color: var(--blue-100);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 100px;
+  border: none;
+  position: absolute;
+  bottom: 100px;
+  right: 50px;
+}
+
+.modal_container {
+  width: 100%;
+  height: 100dvh;
+  position: fixed;
+  inset: 0;
+  background-color: #252525b2;
+  align-items: center;
+  justify-content: center;
+  display: none;
+}
+
+.modal_container.open {
+  display: flex;
+}
+
+.modal {
+  width: 500px;
+  height: 290px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--white);
+  border-radius: 16px;
+  gap: 10px;
+  padding: 10px 24px 16px 24px;
+}
+
+.modal_heading {
+  font-weight: 500;
+  font-size: 36px;
+  text-align: center;
+}
+
+.modal input {
+  padding: 8px 16px;
+  width: 100%;
+  height: 38px;
+  border: 1px var(--blue-100) solid;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.modal_cta {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  margin-block-start: auto;
+  width: 100%;
+}
+
+.modal_cta button {
+  width: 110px;
+  height: 38px;
+  font-size: 16px;
+  outline: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.modal_cta1 {
+  background-color: var(--white);
+  color: var(--blue-100);
+  border: 1px var(--blue-100) solid;
+}
+
+.modal_cta2,
+.modal_cta3 {
+  background-color: var(--blue-100);
+  color: #ffffff;
+  border: none;
+  display: none;
+}
+
+.modal_cta2.open,
+.modal_cta3.open {
+  display: block;
+}
+
+.todo_item .todo_item_checkbox:checked ~ span {
+  text-decoration: line-through;
+}
+
+.dark_color {
+  display: none;
+}
+
+.dark_theme .dark_color {
+  display: block;
+}
+
+.dark_theme .light_color {
+  display: none;
+}
